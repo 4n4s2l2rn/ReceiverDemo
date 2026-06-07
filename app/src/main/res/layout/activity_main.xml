@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/background"
+    tools:context=".MainActivity">
+
+    <!-- En-tête -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary"
+        android:gravity="center"
+        android:paddingBottom="8dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LAB 17 — BroadcastReceiver Android"
+        android:textSize="12sp"
+        android:textColor="@color/text_secondary"
+        android:gravity="center"
+        android:paddingBottom="24dp"/>
+
+    <!-- Carte Statut -->
+    <androidx.cardview.widget.CardView
+        xmlns:app="http://schemas.res-auto.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@color/card_background">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="STATUT RECEIVER"
+                android:textSize="11sp"
+                android:textColor="@color/text_secondary"
+                android:letterSpacing="0.12"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Receiver Mode Avion : INACTIF"
+                android:textSize="15sp"
+                android:textColor="@color/text_primary"
+                tools:text="Receiver Mode Avion : ACTIF ✅"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Section Receiver Dynamique -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="RECEIVER DYNAMIQUE"
+        android:textSize="11sp"
+        android:textColor="@color/text_secondary"
+        android:letterSpacing="0.12"
+        android:paddingBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnToggleAirplane"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="🟢 Activer Receiver Avion"
+        android:textSize="14sp"
+        android:backgroundTint="@color/primary"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Section Broadcast Custom -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="BROADCAST PERSONNALISÉ"
+        android:textSize="11sp"
+        android:textColor="@color/text_secondary"
+        android:letterSpacing="0.12"
+        android:paddingBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnSendCustom"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="📤 Envoyer Custom Broadcast"
+        android:textSize="14sp"
+        android:backgroundTint="@color/accent"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnSendLocal"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="🔒 Envoyer Local Broadcast (Bonus)"
+        android:textSize="13sp"
+        android:backgroundTint="@color/accent_secondary"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Journal d'événements -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="JOURNAL D'ÉVÉNEMENTS"
+        android:textSize="11sp"
+        android:textColor="@color/text_secondary"
+        android:letterSpacing="0.12"
+        android:paddingBottom="8dp"/>
+
+    <ScrollView
+        android:id="@+id/scrollLog"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/log_background"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="[Démarrage de l'application]"
+            android:textSize="12sp"
+            android:textColor="@color/log_text"
+            android:fontFamily="monospace"/>
+
+    </ScrollView>
+
+</LinearLayout>

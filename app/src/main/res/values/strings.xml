@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReceiverDemo</string>
+
+    <!-- Statuts -->
+    <string name="status_active">Receiver Mode Avion : ACTIF ✅</string>
+    <string name="status_inactive">Receiver Mode Avion : INACTIF ⛔</string>
+
+    <!-- Boutons -->
+    <string name="btn_enable_receiver">🟢 Activer Receiver Avion</string>
+    <string name="btn_disable_receiver">🔴 Désactiver Receiver Avion</string>
+    <string name="btn_send_custom">📤 Envoyer Custom Broadcast</string>
+    <string name="btn_send_local">🔒 Envoyer Local Broadcast (Bonus)</string>
+
+    <!-- Messages Toast -->
+    <string name="airplane_on">✈️ Mode Avion ACTIVÉ — Plus de connexion !</string>
+    <string name="airplane_off">📶 Mode Avion DÉSACTIVÉ — Connexions rétablies</string>
+    <string name="boot_completed">🚀 Téléphone démarré — Receiver statique activé !</string>
+    <string name="custom_broadcast_sent">Custom Broadcast envoyé !</string>
+    <string name="local_broadcast_sent">LocalBroadcast envoyé !</string>
+</resources>

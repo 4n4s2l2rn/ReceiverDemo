@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permission nécessaire pour recevoir le broadcast BOOT_COMPLETED -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ReceiverDemo">
+
+        <!-- Activity principale -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Receiver STATIQUE pour BOOT_COMPLETED.
+            exported="false" : seul le système Android peut l'invoquer.
+            Une des rares exceptions autorisées aux receivers statiques depuis Android 8+.
+        -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Receiver STATIQUE pour le Custom Broadcast.
+            Déclaré ici mais aussi utilisé en mode dynamique dans MainActivity.
+            exported="false" : seule notre app peut envoyer ce broadcast.
+        -->
+        <receiver
+            android:name=".CustomEventReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.example.receiverdemo.CUSTOM_EVENT" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            NOTE : AirplaneModeReceiver n'est PAS déclaré ici.
+            C'est un receiver DYNAMIQUE → enregistré/désenregistré dans MainActivity.
+            ACTION_AIRPLANE_MODE_CHANGED ne peut plus être reçu en statique depuis Android 8+.
+        -->
+
+    </application>
+
+</manifest>
